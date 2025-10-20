@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Meenakshi Negi — Portfolio</title>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/2922/2922561.png">
+
+  <!-- Fonts & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    :root {
+      --navy: #0f2340;
+      --gold: #c59d5f;
+      --muted: #6b7280;
+      --bg: #f7f8fa;
+      --text: #1b2430;
+      --card: #ffffff;
+      --shadow: 0 8px 30px rgba(12,20,38,0.06);
+    }
+
+    body.dark {
+      --navy: #f7f8fa;
+      --gold: #f1c65d;
+      --muted: #aeb8c4;
+      --bg: #0e1625;
+      --text: #eaeff7;
+      --card: #152238;
+      --shadow: 0 8px 25px rgba(0,0,0,0.4);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      transition: background 0.5s, color 0.5s;
+    }
+
+    a { text-decoration: none; color: inherit; }
+
+    header {
+      background: var(--card);
+      padding: 40px 20px;
+      border-radius: 15px;
+      box-shadow: var(--shadow);
+      max-width: 1100px;
+      margin: 30px auto;
+    }
+
+    .name {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .avatar {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--navy), var(--gold));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 1.5rem;
+      font-weight: bold;
+    }
+
+    .title { font-size: 1.8rem; font-weight: 700; color: var(--navy); }
+    .subtitle { color: var(--muted); font-weight: 600; }
+
+    .header-actions { margin-top: 15px; display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn {
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .btn.primary {
+      background: var(--navy);
+      color: white;
+    }
+
+    .btn.ghost {
+      background: transparent;
+      border: 1px solid var(--muted);
+      color: var(--text);
+    }
+
+    .btn:hover { transform: translateY(-3px); }
+
+    .theme-toggle {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background: var(--navy);
+      color: white;
+      border: none;
+      padding: 10px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 1.2rem;
+      transition: background 0.3s;
+      z-index: 999;
+    }
+
+    .theme-toggle:hover { background: var(--gold); color: var(--navy); }
+
+    main {
+      max-width: 1100px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+
+    section {
+      margin-bottom: 50px;
+      background: var(--card);
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: var(--shadow);
+      transition: background 0.5s;
+    }
+
+    h2 {
+      text-align: center;
+      color: var(--navy);
+      font-size: 1.8rem;
+      margin-bottom: 20px;
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 15px;
+    }
+
+    .skill {
+      background: linear-gradient(180deg, rgba(197,157,95,0.15), transparent);
+      padding: 12px;
+      border-radius: 10px;
+      text-align: center;
+      transition: transform 0.3s;
+      font-weight: 600;
+    }
+
+    .skill i { display: block; font-size: 1.6rem; margin-bottom: 5px; }
+    .skill:hover { transform: translateY(-5px) scale(1.05); }
+
+    .projects, .grid-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      transition: transform 0.3s, background 0.5s;
+    }
+
+    .card:hover { transform: translateY(-6px); }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      background: var(--navy);
+      color: white;
+      border-top-left-radius: 12px;
+      border-top-right-radius: 12px;
+    }
+
+    @media (max-width: 900px) {
+      .name { flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+  <button class="theme-toggle" id="themeToggle" title="Toggle Dark/Light Mode"><i class="fa-solid fa-moon"></i></button>
+
+  <header>
+    <div class="name">
+      <div class="avatar">MN</div>
+      <div>
+        <div class="title">Meenakshi Negi</div>
+        <div class="subtitle">BCA Student • Full-Stack Developer • Tech Enthusiast</div>
+      </div>
+    </div>
+
+    <p style="margin-top:10px;color:var(--muted);">
+      Curating elegant web experiences & building practical apps. Based in India.
+    </p>
+
+    <div class="header-actions">
+      <a href="#projects" class="btn primary">View Projects</a>
+      <a href="#contact" class="btn ghost">Contact Me</a>
+      <a href="https://www.linkedin.com/in/meenakshi-negi-581808354/" target="_blank" class="btn"><i class="fa-brands fa-linkedin"></i> LinkedIn</a>
+    </div>
+  </header>
+
+  <main>
+    <section id="education-skills">
+      <h2>Education & Skills</h2>
+      <div style="margin-bottom:25px;">
+        <h3>Bachelor of Computer Applications (BCA)</h3>
+        <p>Graphic Era Hill University, Haldwani</p>
+        <p>5th Semester • Continuing</p>
+        <p>Coursework: Data Structures, Web Development, DBMS, OOP, Networking</p>
+        <br>
+        <h3>Intermediate (Class 12th)</h3>
+        <p>DAV Centenary Public School</p>
+        <p>Completed: 2023 • Stream: Science</p>
+        <br>
+        <h3>High School (Class 10th)</h3>
+        <p>DAV Centenary Public School</p>
+        <p>Completed: 2021</p>
+      </div>
+
+      <div class="skills-grid">
+        <div class="skill"><i class="fa-brands fa-html5"></i>HTML</div>
+        <div class="skill"><i class="fa-brands fa-css3-alt"></i>CSS</div>
+        <div class="skill"><i class="fa-brands fa-js-square"></i>JavaScript</div>
+        <div class="skill"><i class="fa-brands fa-python"></i>Python</div>
+        <div class="skill"><i class="fa-brands fa-java"></i>Java</div>
+        <div class="skill"><i class="fa-solid fa-database"></i>MySQL</div>
+        <div class="skill"><i class="fa-solid fa-code"></i>C / C++</div>
+        <div class="skill"><i class="fa-solid fa-chart-simple"></i>Power BI</div>
+      </div>
+    </section>
+
+    <section id="about">
+      <h2>About Me</h2>
+      <p style="text-align:center;max-width:900px;margin:auto;color:var(--muted);">
+        Hello! I’m <strong>Meenakshi Negi</strong>, a motivated BCA student with a strong foundation in software development and analytics. 
+        Skilled in Python, Java, C/C++, HTML, CSS, JavaScript, MySQL, and Operating Systems. Strong understanding of OOP, SDLC, API integration, debugging, and Agile collaboration.
+      </p>
+    </section>
+
+    <section id="projects">
+      <h2>Projects</h2>
+      <div class="projects">
+        <div class="card">
+          <h3>Personal Portfolio</h3>
+          <p>A responsive personal portfolio website showcasing my skills and contact form using Formspree API.</p>
+        </div>
+        <div class="card">
+          <h3>Face Recognition App</h3>
+          <p>Face recognition app built with HTML, CSS, and JavaScript using OpenWeather API.</p>
+        </div>
+        <div class="card">
+          <h3>Plant Disease Detection App</h3>
+          <p>Plant disease detection app built using Python and OpenCV.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="certifications">
+      <h2>My Certifications</h2>
+      <div class="grid-cards">
+        <div class="card"><h3>Python Programming</h3><p>Issued by NIT — Click below to view certificate</p><a href="file:///C:/Users/raanj/Downloads/meenakshi_negiPy.pdf" target="_blank"><button class="btn primary">View Certificate</button></a></div>
+        <div class="card"><h3>Web Development Training</h3><p>Issued by NIT — Click below to view certificate</p><a href="file:///C:/Users/raanj/Downloads/mennakshi%20negi%20certfiation%20final%20(1).pdf" target="_blank"><button class="btn primary">View Certificate</button></a></div>
+        <div class="card"><h3>Web Development Internship</h3><p>Issued by NIT — Click below to view certificate</p><a href="file:///C:/Users/raanj/Downloads/meenakshi%20negi%20%20(1)%20(3).pdf" target="_blank"><button class="btn primary">View Certificate</button></a></div>
+        <div class="card"><h3>Webathon 2nd Position Certificate</h3><p>Click below to view certificate</p><a href="file:///C:/Users/raanj/Downloads/GEHu.pdf%20(2).pdf" target="_blank"><button class="btn primary">View Certificate</button></a></div>
+        <div class="card"><h3>Hackathon & Tech Quiz Certificate</h3><p>Click below to view certificate</p><a href="file:///C:/Users/raanj/Downloads/Hackathon,Quiz%20Certificat%20(4).pdf" target="_blank"><button class="btn primary">View Certificate</button></a></div>
+        <div class="card"><h3>SQL using AI</h3><p>Issued by AI for Techies — Click below to view certificate</p><a href="https://certx.in/certificate/a3ae0c0d-1f62-4e3f-bede-17ff37c364a7693922" target="_blank"><button class="btn primary">View Certificate</button></a></div>
+        <div class="card"><h3>Power BI Workshop</h3><p>Issued by OfficeMaster — Click below to view certificate</p><a href="https://certx.in/certificate/36a28147-6eed-47a5-8342-e5f926ebba61666232" target="_blank"><button class="btn primary">View Certificate</button></a></div>
+        <div class="card"><h3>Advanced Excel Workshop</h3><p>Issued by Ira Skills — Click below to view certificate</p><a href="file:///C:/Users/raanj/Downloads/Meenakshi%20Negi%20%20(1)%20(2).pdf" target="_blank"><button class="btn primary">View Certificate</button></a></div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2>Contact Me</h2>
+      <p style="text-align:center;margin-bottom:20px;color:var(--muted);">
+        Fill out the form below — I’ll get your message directly in my email 📩
+      </p>
+      <form id="contactForm" action="https://formspree.io/f/xeorozqv" method="POST" style="max-width:600px;margin:auto;display:flex;flex-direction:column;gap:15px;">
+        <input type="text" name="name" placeholder="Your Name" required>
+        <input type="email" name="email" placeholder="Your Email" required>
+        <textarea name="message" rows="5" placeholder="Your Message" required></textarea>
+        <button type="submit" class="btn primary">Send Message</button>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    &copy; 2025 Meenakshi Negi — All Rights Reserved.
+  </footer>
+
+  <script>
+    // Dark/Light mode toggle
+    const toggle = document.getElementById('themeToggle');
+    const icon = toggle.querySelector('i');
+    toggle.addEventListener('click', () => {
+      document.body.classList.toggle('dark');
+      if (document.body.classList.contains('dark')) {
+        icon.classList.replace('fa-moon', 'fa-sun');
+      } else {
+        icon.classList.replace('fa-sun', 'fa-moon');
+      }
+    });
+
+    // Contact Form
+    const form = document.getElementById("contactForm");
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const formData = new FormData(form);
+      const response = await fetch(form.action, {
+        method: form.method,
+        body: formData,
+        headers: { 'Accept': 'application/json' }
+      });
+      if (response.ok) {
+        alert("✅ Your message has been sent successfully!");
+        form.reset();
+      } else {
+        alert("⚠ Error sending message. Please try again later.");
+      }
+    });
+  </script>
+</body>
+</html>
